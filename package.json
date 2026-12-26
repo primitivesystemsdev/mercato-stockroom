@@ -1,0 +1,35 @@
+{
+  "name": "@primitivesystemsdev/mercato-stockroom",
+  "version": "0.1.0",
+  "type": "module",
+  "repository": "github:primitivesystemsdev/mercato-stockroom",
+  "displayName": "Restock planner",
+  "description": "Estimate a stock target and shortfall over a lead time from one product's weekly unit counts.",
+  "author": "Primitive Systems",
+  "license": "MIT",
+  "keywords": ["open-mercato", "open-mercato-module", "inventory", "forecast"],
+  "mercatoModule": { "id": "stockroom", "formatVersion": 1 },
+  "main": "./dist/modules/stockroom/index.js",
+  "files": ["src", "dist", "types", "README.md", "LICENSE"],
+  "exports": {
+    ".": { "types": "./src/modules/stockroom/index.ts", "default": "./dist/modules/stockroom/index.js" },
+    "./package.json": "./package.json",
+    "./modules/*.json": "./src/modules/*.json",
+    "./modules/*": {
+      "types": ["./src/modules/*.ts", "./types/modules/*.d.ts"],
+      "default": "./dist/modules/*.js"
+    }
+  },
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "engines": { "node": "24.x" },
+  "peerDependencies": {
+    "@open-mercato/shared": ">=0.11.0 <0.13.0",
+    "@open-mercato/ui": ">=0.11.0 <0.13.0",
+    "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@open-mercato/shared": { "optional": true },
+    "@open-mercato/ui": { "optional": true },
+    "react": { "optional": true }
+  }
+}
