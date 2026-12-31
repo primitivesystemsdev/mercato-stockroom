@@ -8,7 +8,13 @@ The planner adapts [Stockroom’s browser calculation](https://github.com/primit
 
 ## Try one item
 
-Open **Warehouse → Restock planner** and select **Load sample**, then **Calculate target**. With 180 units available and a four-week lead time, the target is **199** and the shortfall is **19**. At ten weeks the same history gives a target of **484**. Changing an input clears the previous result. **Clear** discards the draft.
+From this checkout with Node 24, check the numbers before changing an app. No packages, sign-in or network needed.
+
+```sh
+node preview.mjs --sample
+```
+
+With 180 units available and a four-week lead time, expect `{"target":199,"shortfall":19}`. In Open Mercato, open **Warehouse → Restock planner** and select **Load sample**, then **Calculate target** for the same result. At ten weeks the same history gives a target of **484**. Changing an input clears the previous result. **Clear** discards the draft.
 
 For your own calculation, aggregate one SKU and warehouse into complete, consecutive seven-day periods. Paste plain CSV like this.
 
@@ -19,6 +25,8 @@ week,units
 2026-01-19,51
 2026-01-26,47
 ```
+
+To check a private CSV from this checkout, run `node preview.mjs 4 180 < ../weeks.csv` in a shell with input redirection. The arguments are lead time in weeks and units available. Keep the file outside the repository. The command runs locally in the foreground and prints only the target and shortfall.
 
 - Use the exact header, Monday dates in YYYY-MM-DD format (years 0001 to 9999) and 4 to 520 rows in ascending order. Each count must be a whole number from 0 to 1,000,000. Leave out customer, order and SKU identifiers.
 - Include a zero for a week with known zero sales. Check missing weeks at the source. A gap, duplicate or invalid date stops the calculation and identifies the line.
@@ -45,7 +53,7 @@ Choose one of the installation methods below. The package and source paths both 
 
 ### Install a tagged version
 
-Review the [v0.1.0 source](https://github.com/primitivesystemsdev/mercato-stockroom/tree/v0.1.0) and start with a clean working tree. With GitHub CLI available, use [Open Mercato’s module command](https://docs.openmercato.com/cli/module-add) from the app. The flag permits third-party code. The command can change dependencies and the enabled modules in the app.
+Review the [v0.1.0 source](https://github.com/primitivesystemsdev/mercato-stockroom/tree/v0.1.0) and start with a clean working tree. With GitHub CLI signed in, use [Open Mercato’s module command](https://docs.openmercato.com/cli/module-add) from the app. For an app without GitHub CLI access, [copy the source](#copy-the-source) instead. The flag permits third-party code. The command can change dependencies and the enabled modules in the app.
 
 ```sh
 yarn mercato module add 'github:primitivesystemsdev/mercato-stockroom#v0.1.0' --allow-third-party
